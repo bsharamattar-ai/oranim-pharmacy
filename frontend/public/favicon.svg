@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- White background -->
+  <rect width="100" height="100" fill="white"/>
+
+  <!-- Blue mortar (cup/bowl) -->
+  <path d="M 20 35 L 25 65 Q 50 72 75 65 L 80 35 Z" fill="#4267B2" stroke="#4267B2" stroke-width="1"/>
+  <ellipse cx="50" cy="35" rx="30" ry="8" fill="#4267B2"/>
+
+  <!-- Red snake (serpent) wrapping around -->
+  <path d="M 85 25 Q 90 30 88 40 Q 86 50 80 58 Q 70 68 60 70"
+        fill="none" stroke="#E74C3C" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Snake head -->
+  <circle cx="87" cy="25" r="5" fill="#E74C3C"/>
+  <circle cx="85" cy="24" r="1.5" fill="white"/>
+
+  <!-- Snake tail decoration -->
+  <path d="M 58 72 Q 55 74 60 75" fill="none" stroke="#E74C3C" stroke-width="4" stroke-linecap="round"/>
+</svg>

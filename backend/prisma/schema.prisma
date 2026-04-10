@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  titleHe     String
+  titleEn     String?
+  descriptionHe String @db.Text
+  descriptionEn String? @db.Text
+  icon        String
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("services")
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  nameHe      String
+  nameEn      String?
+  descriptionHe String @db.Text
+  descriptionEn String? @db.Text
+  category    String
+  price       Float?
+  imageUrl    String?
+  inStock     Boolean  @default(true)
+  featured    Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("products")
+}
+
+model ContactInfo {
+  id          String   @id @default(uuid())
+  type        String   // phone, email, address, hours
+  labelHe     String
+  labelEn     String?
+  value       String
+  icon        String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("contact_info")
+}
+
+model Testimonial {
+  id          String   @id @default(uuid())
+  nameHe      String
+  nameEn      String?
+  contentHe   String   @db.Text
+  contentEn   String?  @db.Text
+  rating      Int      @default(5)
+  date        DateTime @default(now())
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+model Team {
+  id          String   @id @default(uuid())
+  nameHe      String
+  nameEn      String?
+  titleHe     String
+  titleEn     String?
+  bioHe       String?  @db.Text
+  bioEn       String?  @db.Text
+  imageUrl    String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("team")
+}
