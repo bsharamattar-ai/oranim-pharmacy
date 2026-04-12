@@ -37,8 +37,8 @@ const NAV_ITEMS = [
 ];
 
 export const Header = () => {
-  const whatsappNumber = '972526883667';
-  const telegramNumber = '972526883667';
+  const whatsappNumber = '972508210340';
+  const telegramNumber = '972508210340';
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

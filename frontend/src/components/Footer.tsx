@@ -112,7 +112,7 @@ export const Footer = () => {
               {/* Social links */}
               <div className="flex gap-3">
                 <a
-                  href="https://wa.me/972526883667"
+                  href="https://wa.me/972508210340"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 flex items-center justify-center rounded-full bg-green-600/20 text-green-400 hover:bg-green-600 hover:text-white transition-all duration-200"
@@ -121,7 +121,7 @@ export const Footer = () => {
                   <FaWhatsapp size={18} />
                 </a>
                 <a
-                  href="https://t.me/+972526883667"
+                  href="https://t.me/+972508210340"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-500/20 text-blue-400 hover:bg-blue-500 hover:text-white transition-all duration-200"

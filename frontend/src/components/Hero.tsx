@@ -182,7 +182,7 @@ export const Hero = () => {
 
             {/* Secondary: WhatsApp */}
             <a
-              href="https://wa.me/972526883667"
+              href="https://wa.me/972508210340"
               target="_blank"
               rel="noopener noreferrer"
               className="group px-8 sm:px-10 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white text-lg font-bold rounded-full transition-all duration-300 hover:bg-green-500 hover:border-green-500 hover:shadow-[0_8px_30px_rgba(34,197,94,0.3)] hover:scale-105"

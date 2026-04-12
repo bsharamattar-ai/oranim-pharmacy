@@ -26,7 +26,7 @@ function App() {
 
       {/* Floating WhatsApp Button */}
       <a
-        href="https://wa.me/972526883667"
+        href="https://wa.me/972508210340"
         target="_blank"
         rel="noopener noreferrer"
         className="

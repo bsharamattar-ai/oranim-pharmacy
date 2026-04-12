@@ -95,7 +95,7 @@ export const Contact = () => {
     const whatsappMessage = encodeURIComponent(
       `שלום, שמי ${formData.name}.\nטלפון: ${formData.phone}\n\n${formData.message}`
     );
-    window.open(`https://wa.me/972526883667?text=${whatsappMessage}`, '_blank');
+    window.open(`https://wa.me/972508210340?text=${whatsappMessage}`, '_blank');
     setFormSent(true);
     setTimeout(() => {
       setFormSent(false);
@@ -293,7 +293,7 @@ export const Contact = () => {
               </a>
 
               <a
-                href="https://wa.me/972526883667"
+                href="https://wa.me/972508210340"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md hover:border-green-300 transition-all duration-300 hover:-translate-y-0.5"
@@ -336,7 +336,7 @@ export const Contact = () => {
                 </div>
                 <div>
                   <p className="text-xs text-[#636363]" style={{ fontFamily: 'Heebo' }}>אימייל</p>
-                  <p className="font-medium text-[#272727] text-sm" style={{ fontFamily: 'Heebo' }}>oranim.pharm@gmail.com</p>
+                  <p className="font-medium text-[#272727] text-sm" style={{ fontFamily: 'Heebo' }}>zahy_or_pharm@hotmail.com</p>
                 </div>
               </div>
             </div>
