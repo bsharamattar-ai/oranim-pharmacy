@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import {
   Users,
   Leaf,
@@ -14,7 +13,6 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { api } from '../api/client';
 import type { Service } from '../types';
 
 const iconMap: Record<string, any> = {
@@ -104,28 +102,8 @@ const SkeletonCard = () => (
 );
 
 export const Services = () => {
-  const [services, setServices] = useState<Service[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchServices = async () => {
-      try {
-        const data = await api.services.getAll();
-        if (data && data.length > 0) {
-          setServices(data);
-        } else {
-          setServices(fallbackServices);
-        }
-      } catch (error) {
-        console.error('Error fetching services:', error);
-        setServices(fallbackServices);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchServices();
-  }, []);
+  const services = fallbackServices;
+  const loading = false;
 
   if (loading) {
     return (

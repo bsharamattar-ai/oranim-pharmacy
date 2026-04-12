@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import {
   Phone,
   Mail,
@@ -10,15 +10,6 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { FaWhatsapp, FaWaze } from 'react-icons/fa';
-import { api } from '../api/client';
-import type { ContactInfo } from '../types';
-
-const iconMap: Record<string, any> = {
-  Phone,
-  Mail,
-  MapPin,
-  Clock,
-};
 
 // Opening hours: [open, close] in 24h format, null = closed
 const openingHours: { day: string; hours: [number, number] | null }[] = [
@@ -88,8 +79,6 @@ function getIsOpenNow(): { isOpen: boolean; message: string } {
 }
 
 export const Contact = () => {
-  const [contactInfo, setContactInfo] = useState<ContactInfo[]>([]);
-  const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -99,21 +88,6 @@ export const Contact = () => {
   const [showHours, setShowHours] = useState(false);
 
   const openStatus = useMemo(() => getIsOpenNow(), []);
-
-  useEffect(() => {
-    const fetchContact = async () => {
-      try {
-        const data = await api.contact.getAll();
-        setContactInfo(data);
-      } catch (error) {
-        console.error('Error fetching contact info:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchContact();
-  }, []);
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -128,26 +102,6 @@ export const Contact = () => {
       setFormData({ name: '', phone: '', message: '' });
     }, 3000);
   };
-
-  if (loading) {
-    return (
-      <section id="contact" className="py-20 bg-gradient-to-b from-white to-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <div className="h-10 bg-gray-200 rounded-xl w-48 mx-auto mb-4 animate-pulse" />
-            <div className="h-5 bg-gray-100 rounded-lg w-72 mx-auto animate-pulse" />
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
-            <div className="space-y-6">
-              <div className="h-64 bg-gray-100 rounded-2xl animate-pulse" />
-              <div className="h-48 bg-gray-100 rounded-2xl animate-pulse" />
-            </div>
-            <div className="h-96 bg-gray-100 rounded-2xl animate-pulse" />
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section
@@ -365,43 +319,27 @@ export const Contact = () => {
               </a>
             </div>
 
-            {/* Dynamic API contact info (if any extra) */}
-            {contactInfo.length > 0 && (
-              <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-                {contactInfo
-                  .filter(
-                    (info) =>
-                      info.type !== 'phone' && info.type !== 'whatsapp'
-                  )
-                  .map((info) => {
-                    const Icon = info.icon ? iconMap[info.icon] : Mail;
-                    return (
-                      <div
-                        key={info.id}
-                        className="flex items-center gap-3 py-3 border-b border-gray-50 last:border-0"
-                      >
-                        <div className="w-9 h-9 bg-[#1E8EC2]/10 rounded-lg flex items-center justify-center shrink-0">
-                          <Icon size={18} className="text-[#1E8EC2]" />
-                        </div>
-                        <div>
-                          <p
-                            className="text-xs text-[#636363]"
-                            style={{ fontFamily: 'Heebo' }}
-                          >
-                            {info.labelHe}
-                          </p>
-                          <p
-                            className="font-medium text-[#272727] text-sm"
-                            style={{ fontFamily: 'Heebo' }}
-                          >
-                            {info.value}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
+            {/* Address info */}
+            <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+              <div className="flex items-center gap-3 py-3 border-b border-gray-50">
+                <div className="w-9 h-9 bg-[#1E8EC2]/10 rounded-lg flex items-center justify-center shrink-0">
+                  <MapPin size={18} className="text-[#1E8EC2]" />
+                </div>
+                <div>
+                  <p className="text-xs text-[#636363]" style={{ fontFamily: 'Heebo' }}>כתובת</p>
+                  <p className="font-medium text-[#272727] text-sm" style={{ fontFamily: 'Heebo' }}>מרכז מסחרי, קריית טבעון</p>
+                </div>
               </div>
-            )}
+              <div className="flex items-center gap-3 py-3">
+                <div className="w-9 h-9 bg-[#1E8EC2]/10 rounded-lg flex items-center justify-center shrink-0">
+                  <Mail size={18} className="text-[#1E8EC2]" />
+                </div>
+                <div>
+                  <p className="text-xs text-[#636363]" style={{ fontFamily: 'Heebo' }}>אימייל</p>
+                  <p className="font-medium text-[#272727] text-sm" style={{ fontFamily: 'Heebo' }}>oranim.pharm@gmail.com</p>
+                </div>
+              </div>
+            </div>
 
             {/* Health Insurance Logos */}
             <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">

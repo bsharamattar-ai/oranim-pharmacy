@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ExternalLink, Sparkles, Gift, Heart, Leaf, Smile, Pipette, ShoppingBag, BadgePercent } from 'lucide-react';
 import { FaCapsules } from 'react-icons/fa';
-import { api } from '../api/client';
-import type { SharamPromotion } from '../types';
 
 type CategoryFilter = 'all' | 'pharmacy' | 'supplements' | 'oral' | 'derma' | 'skincare';
 
@@ -15,26 +13,7 @@ const categories: { key: CategoryFilter; label: string; icon: React.ReactNode; c
 ];
 
 export const Products = () => {
-  const [promotions, setPromotions] = useState<SharamPromotion[]>([]);
-  const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
-
-  useEffect(() => {
-    const fetchPromotions = async () => {
-      try {
-        const data = await api.products.getSharamPromotions();
-        setPromotions(data);
-      } catch (error) {
-        console.error('Error fetching Sharam promotions:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPromotions();
-  }, []);
-
-  const logoUrl = `${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/products/sharam-logo`;
 
   return (
     <section id="products" className="py-20 bg-gradient-to-b from-blue-50/30 to-white relative overflow-hidden">
@@ -61,21 +40,7 @@ export const Products = () => {
 
                 {/* Sharam Logo */}
                 <div className="mb-4 flex justify-center">
-                  <img
-                    src={logoUrl}
-                    alt="ש.ר.מ פארם - רשת בתי מרקחת"
-                    className="h-14 md:h-16 w-auto hover:scale-105 transition-transform"
-                    onLoad={() => console.log('Logo loaded successfully')}
-                    onError={(e) => {
-                      console.error('Logo failed to load, using text fallback');
-                      const target = e.currentTarget as HTMLImageElement;
-                      target.style.display = 'none';
-                      const parent = target.parentElement;
-                      if (parent) {
-                        parent.innerHTML = '<h3 class="text-4xl md:text-5xl font-bold text-[#272727]" style="font-family: Heebo; letter-spacing: 0.02em;">ש.ר.מ פארם</h3>';
-                      }
-                    }}
-                  />
+                  <h3 className="text-4xl md:text-5xl font-bold text-[#272727]" style={{ fontFamily: 'Heebo', letterSpacing: '0.02em' }}>ש.ר.מ פארם</h3>
                 </div>
 
                 <p className="text-sm text-[#636363] font-medium" style={{ fontFamily: 'Heebo' }}>רשת בתי מרקחת מובילה בישראל</p>
@@ -109,43 +74,6 @@ export const Products = () => {
                   *המחירים הקודמים משתנים בין הסניפים השונים
                 </p>
               </div>
-
-              {/* Dynamic Promotional Images from Sharam */}
-              {loading ? (
-                <div className="text-center py-8">
-                  <div className="w-10 h-10 border-3 border-[#2DAEA8] border-t-transparent rounded-full animate-spin mx-auto" />
-                  <p className="mt-3 text-sm text-[#636363]" style={{ fontFamily: 'Heebo' }}>טוען מבצעים...</p>
-                </div>
-              ) : promotions.length > 0 && promotions[0].imageUrl ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-                  {promotions.map((promo, index) => (
-                    <a
-                      key={promo.id}
-                      href={promo.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group block overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300 animate-fade-in"
-                      style={{ animationDelay: `${index * 0.1}s` }}
-                    >
-                      <div className="relative overflow-hidden bg-white">
-                        {promo.imageUrl && (
-                          <img
-                            src={promo.imageUrl}
-                            alt={promo.title}
-                            className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
-                            loading="lazy"
-                          />
-                        )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
-                            <p className="text-sm font-bold" style={{ fontFamily: 'Heebo' }}>{promo.title}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              ) : null}
 
               {/* Category Quick-Filter Tabs */}
               <div className="flex justify-center gap-2 mb-6 flex-wrap">
