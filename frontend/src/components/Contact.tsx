@@ -5,7 +5,6 @@ import {
   MapPin,
   Clock,
   Navigation,
-  AlertTriangle,
   CheckCircle2,
   ChevronDown,
 } from 'lucide-react';
@@ -133,27 +132,6 @@ export const Contact = () => {
           >
             צרו איתנו קשר בכל דרך שנוחה לכם - טלפון, וואטסאפ או בואו לבקר אותנו
           </p>
-        </div>
-
-        {/* Emergency Notice */}
-        <div className="max-w-7xl mx-auto mb-10">
-          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-4">
-            <div className="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-              <AlertTriangle size={22} className="text-amber-600" />
-            </div>
-            <div>
-              <h4
-                className="font-bold text-amber-800 text-lg mb-1"
-                style={{ fontFamily: 'Heebo' }}
-              >
-                בית מרקחת תורן
-              </h4>
-              <p className="text-amber-700 text-sm" style={{ fontFamily: 'Heebo' }}>
-                לבירור בית מרקחת תורן בשבתות וחגים, ניתן להתקשר למוקד 101 של מד"א
-                או לחייג *2700. במקרה חירום רפואי - חייגו 101.
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Main Content: Two Columns */}
